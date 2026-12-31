@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Pisces-nya Gemini 🤍</title>
+  <style>
+    :root {
+      --bg1: #0c0a1d;
+      --bg2: #1f1338;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f7f4ff;
+      --muted: #cfc6ea;
+      --accent: #ff7eb6;
+      --accent2: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 16px; height: 6px; border-radius: 99px;
+      background: rgba(255,255,255,0.2);
+      transition: .25s;
+    }
+    .dot.active { width: 28px; background: var(--accent); }
+    button {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), #ff5c8a);
+      border: none;
+      color: #140814;
+      font-weight: 700;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .slide { display: none; animation: fade .35s ease; }
+    .slide.active { display: block; }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent2);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 24px; margin: 0 0 12px; }
+    p { line-height: 1.7; color: var(--muted); margin: 0 0 14px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chip.active {
+      background: rgba(255, 126, 182, 0.25);
+      border-color: var(--accent);
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      position: relative;
+      min-height: 44px;
+    }
+    .dodge { position: relative; }
+    .editor {
+      display: none;
+      margin-top: 14px;
+      background: rgba(12,10,29,0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .editor.open { display: block; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    select, input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      padding: 10px;
+      font-family: inherit;
+    }
+    .status { font-size: 12px; color: var(--accent2); margin-top: 8px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="dots" id="dots"></div>
+      <div style="display:flex;gap:6px;">
+        <button id="toggleEdit">Edit Pesan</button>
+        <button id="copyLink">Salin Link</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- Salam Pembuka -->
+      <div class="slide active" data-slide="0">
+        <div class="badge">Salam Pembuka · 2027</div>
+        <h1 id="greetingTitle">Hai Pisces 🤍</h1>
+        <p id="greetingBody">Sebelum masuk ke tahun yang baru, ada satu link kecil yang sengaja aku siapin buat kamu. Tarik napas bentar, terus klik buka ya.</p>
+        <div class="actions">
+          <span></span>
+          <button class="primary next">Buka Pesan →</button>
+        </div>
+      </div>
+
+      <!-- Slide 1: Inti + Opsi Syukur -->
+      <div class="slide" data-slide="1">
+        <h1>Buat Pisces-nya Gemini 🤍</h1>
+        <p id="s1Body"></p>
+        <div class="chips" id="gratitudeChips"></div>
+        <div class="actions">
+          <button class="prev">← Kembali</button>
+          <button class="primary next">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- Slide 2: 2027 & Salah Paham -->
+      <div class="slide" data-slide="2">
+        <h1>Yeay, udah 2027! ✨</h1>
+        <p>Banyak banget cobaan ya, banyak juga kesalahpahaman dari A sampai Z—tapi syukurlah kita selalu punya cara buat benerin lagi, hehehe.</p>
+        <div class="actions">
+          <button class="prev">← Kembali</button>
+          <button class="primary next">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- Slide 3: Cerita -->
+      <div class="slide" data-slide="3">
+        <h1>Cerita kita</h1>
+        <p>Dari awal sampai sekarang nggak cuma salah paham doang kok, kita juga banyak bikin cerita seru, nekat, spontan, dan hal-hal random lainnya.</p>
+        <div class="actions">
+          <button class="prev">← Kembali</button>
+          <button class="primary next">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- Slide 4: Doa & Harapan -->
+      <div class="slide" data-slide="4">
+        <h1>Doa &amp; harapan</h1>
+        <p>Aku mau ke depannya kita bisa lebih baik lagi dari sekarang, buat tahun-tahun seterusnya. Semoga kita selalu dikasih kesehatan, kesempatan, rezeki, kewarasan, dan kelancaran di segala urusan. Semoga jalan kita nanti juga selalu dipermudah, aamiin hehe.</p>
+        <div class="actions">
+          <button class="prev">← Kembali</button>
+          <button class="primary next">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- Slide 5: Penutup -->
+      <div class="slide" data-slide="5">
+        <h1>Masih mau bareng kan?</h1>
+        <p id="signOff">Dari Gemini-nya Pisces ✨</p>
+        <div class="actions">
+          <button class="dodge" id="dodgeBtn">Nggak ah 😜</button>
+          <button class="primary" id="hugBtn">Kirim Peluk 🤗</button>
+        </div>
+        <div class="status" id="hugStatus"></div>
+      </div>
+    </div>
+
+    <div class="editor" id="editor">
+      <label for="greetingInput">Salam pembuka</label>
+      <input id="greetingInput" value="Hai Pisces 🤍" />
+      <label for="optSelect">Opsi kalimat syukur</label>
+      <select id="optSelect">
+        <option value="ketemu dan bisa sejauh ini bareng kamu">Opsi A: ketemu dan bisa sejauh ini bareng kamu</option>
+        <option value="di setiap fasenya, yang nemenin tetap kamu">Opsi B: di setiap fasenya, yang nemenin tetap kamu</option>
+        <option value="punya kamu di hidupku">Opsi C: punya kamu di hidupku</option>
+      </select>
+      <label for="customSign">Penutup</label>
+      <input id="customSign" value="Dari Gemini-nya Pisces ✨" />
+      <div class="status" id="editStatus"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsWrap = document.getElementById('dots');
+    const chipsWrap = document.getElementById('gratitudeChips');
+    const greetingInput = document.getElementById('greetingInput');
+    const greetingTitle = document.getElementById('greetingTitle');
+    const optSelect = document.getElementById('optSelect');
+    const customSign = document.getElementById('customSign');
+    const s1Body = document.getElementById('s1Body');
+    const signOff = document.getElementById('signOff');
+    let idx = 0;
+
+    const options = [
+      { label: 'Opsi A: ketemu & sejauh ini', val: 'ketemu dan bisa sejauh ini bareng kamu' },
+      { label: 'Opsi B: nemenin tiap fase', val: 'di setiap fasenya, yang nemenin tetap kamu' },
+      { label: 'Opsi C: punya kamu', val: 'punya kamu di hidupku' }
+    ];
+
+    function renderSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dotsWrap.innerHTML = slides.map((_, i) => `<span class="dot ${i === idx ? 'active' : ''}"></span>`).join('');
+    }
+
+    function renderText() {
+      greetingTitle.textContent = greetingInput.value.trim() || 'Hai Pisces 🤍';
+      const chosen = optSelect.value;
+      s1Body.textContent = `Makasih ya sayang udah bertahan sama aku sampai sekarang. Dari awal kenal dulu sampai titik ini, aku selalu bersyukur ${chosen}.`;
+      chipsWrap.innerHTML = options.map(o =>
+        `<button type="button" class="chip ${o.val === chosen ? 'active' : ''}" data-val="${o.val}">${o.label}</button>`
+      ).join('');
+      chipsWrap.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => {
+          optSelect.value = btn.dataset.val;
+          renderText();
+          syncHash();
+        };
+      });
+      signOff.textContent = customSign.value.trim() || 'Dari Gemini-nya Pisces ✨';
+    }
+
+    function syncHash() {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        g: greetingInput.value,
+        o: optSelect.value,
+        s: customSign.value
+      }))));
+      history.replaceState(null, '', '#msg=' + payload);
+    }
+
+    function loadHash() {
+      const m = location.hash.match(/#msg=(.+)/);
+      if (!m) return;
+      try {
+        const d = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+        if (d.g) greetingInput.value = d.g;
+        if (d.o) optSelect.value = d.o;
+        if (d.s) customSign.value = d.s;
+      } catch (_) {}
+    }
+
+    document.querySelectorAll('.next').forEach(b => b.onclick = () => { idx = Math.min(slides.length - 1, idx + 1); renderSlide(); });
+    document.querySelectorAll('.prev').forEach(b => b.onclick = () => { idx = Math.max(0, idx - 1); renderSlide(); });
+
+    document.getElementById('toggleEdit').onclick = () => document.getElementById('editor').classList.toggle('open');
+    greetingInput.oninput = () => { renderText(); syncHash(); };
+    optSelect.onchange = () => { renderText(); syncHash(); };
+    customSign.oninput = () => { renderText(); syncHash(); };
+
+    document.getElementById('copyLink').onclick = async () => {
+      syncHash();
+      const status = document.getElementById('editStatus');
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = 'Link tersalin (pastikan file sudah di-host).';
+      } catch (_) {
+        status.textContent = 'Salin manual URL dari address bar.';
+      }
+    };
+
+    const dodgeBtn = document.getElementById('dodgeBtn');
+    const moveDodge = () => {
+      const x = (Math.random() - 0.5) * 140;
+      const y = (Math.random() - 0.5) * 60;
+      dodgeBtn.style.transform = `translate(${x}px, ${y}px)`;
+    };
+    dodgeBtn.onmouseenter = moveDodge;
+    dodgeBtn.onclick = (e) => { e.preventDefault(); moveDodge(); };
+
+    const canvas = document.getElementById('fx');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+    addEventListener('resize', resize); resize();
+
+    function burst() {
+      const colors = ['#ff7eb6', '#ffd166', '#9bf6ff', '#bdb2ff'];
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 5;
+        particles.push({
+          x: canvas.width / 2, y: canvas.height / 2,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          life: 60 + Math.random() * 30,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    document.getElementById('hugBtn').onclick = () => {
+      burst();
+      document.getElementById('hugStatus').textContent = 'Peluk virtual terkirim ke Pisces 🤍✨';
+    };
+
+    (function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / 80);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    loadHash();
+    renderText();
+    renderSlide();
+  </script>
+</body>
+</html>
